@@ -26,11 +26,12 @@ from detection.templates import load_templates
 class DryRunClient:
     """Stand-in for HTTPClient while the server is not ready."""
 
-    def register(self, device_id, role):
+    def register_device(self, device_id, role):
         print(f"[dry-run] register {device_id} as {role}")
 
     def send_alert(self, device_id, alarm_type, confidence):
         print(f"[dry-run] POST /alerts {device_id} {alarm_type} {confidence}")
+
 
 
 def make_client(args):
@@ -55,7 +56,7 @@ def on_detection(client, device_id, result):
 def main():
     ap = argparse.ArgumentParser(description="AlertNet monitoring client")
     ap.add_argument("--server", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--port", type=int, default=8081)
     ap.add_argument("--device", default="DEVICE_A")
     ap.add_argument("--wav", help="test mode: analyse this WAV file")
     ap.add_argument("--realtime", action="store_true",
@@ -70,7 +71,7 @@ def main():
     detector = AlarmDetector(load_templates(), threshold=args.threshold)
     client = make_client(args)
     try:
-        client.register(args.device, "MONITOR")
+        client.register_device(args.device, "MONITOR")
     except Exception as exc:
         print(f"registration failed: {exc}")
 
