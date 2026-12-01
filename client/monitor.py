@@ -62,7 +62,7 @@ def main():
     ap.add_argument("--realtime", action="store_true",
                     help="play WAV at real speed (demo / latency)")
     ap.add_argument("--threshold", type=float, default=0.85)
-    ap.add_argument("--mic-device", default=None, help="microphone index/name")
+    ap.add_argument("--mic-device", type=int, default=None, help="microphone index")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--verbose", action="store_true",
                     help="print the score of every window")
