@@ -1,4 +1,16 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Testing
 .pytest_cache/
+
+# Generated files
 sounds/plots/
+
+# macOS
+.DS_Store
